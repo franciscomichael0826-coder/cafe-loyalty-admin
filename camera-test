@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Test</title>
+</head>
+<body>
+  <h2>QR Scanner Camera Test</h2>
+
+  <button onclick="startCamera()">Start Camera</button>
+  <button onclick="stopCamera()">Stop Camera</button>
+
+  <p id="status">Camera not started.</p>
+
+  <video id="camera"
+         autoplay
+         playsinline
+         style="width:100%; max-width:500px;">
+  </video>
+
+  <script>
+    let stream;
+
+    async function startCamera() {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: false
+        });
+
+        document.getElementById("camera").srcObject = stream;
+        document.getElementById("status").textContent =
+          "Camera successfully started!";
+      } catch (error) {
+        document.getElementById("status").textContent =
+          error.name + ": " + error.message;
+        console.error(error);
+      }
+    }
+
+    function stopCamera() {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+      }
+
+      document.getElementById("camera").srcObject = null;
+      document.getElementById("status").textContent =
+        "Camera stopped.";
+    }
+  </script>
+</body>
+</html>
